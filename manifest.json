@@ -1,0 +1,19 @@
+{
+  "name": "کانفیگ‌یاب",
+  "short_name": "کانفیگ‌یاب",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f3f4fb",
+  "theme_color": "#5b4bff",
+  "icons": [
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
