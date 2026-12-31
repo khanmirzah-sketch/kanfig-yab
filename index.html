@@ -69,6 +69,15 @@ input[type=number]{width:90px;padding:8px;border-radius:10px;border:1px solid va
   <details style="text-align:right"><summary>مشاهدهٔ متن</summary><textarea id="out" readonly></textarea></details>
 </div>
 
+
+<div class="card" id="subscription-card">
+  <b>اشتراک خودکار v2rayNG</b>
+  <p class="note">این نشانی را فقط یک‌بار در بخش Subscription برنامه v2rayNG ثبت کن. فهرست کانفیگ‌ها هر ۳۶۰ دقیقه (۶ ساعت) به‌روزرسانی می‌شود.</p>
+  <input id="subscription-url" type="url" readonly value="https://khanmirzah-sketch.github.io/kanfig-yab/subscription.txt" style="width:100%;direction:ltr;text-align:left;margin:10px 0">
+  <button class="btn2 main" id="copy-subscription" type="button">📋 کپی نشانی اشتراک</button>
+  <p class="note">در v2rayNG: منوی ☰ ← Subscription settings ← افزودن اشتراک با نشانی بالا؛ سپس از صفحه اصلی «Update subscription» را بزن.</p>
+</div>
+
 <div class="card"><b>حالا چه کنم؟</b>
 <ol><li>برنامهٔ <b>v2rayNG</b> (اندروید) یا <b>Hiddify</b> را باز کن.</li><li>روی <b>＋</b> بزن و «Import config from clipboard» را انتخاب کن.</li><li>در منوی ⋮ گزینهٔ «تست تأخیر همه» را بزن و مواردی که خطا دادند حذف کن.</li></ol></div>
 
@@ -353,6 +362,16 @@ $('go').onclick = start; $('retry').onclick = start;
 $('cancel').onclick = () => ctl && ctl.abort();
 $('copy').onclick = async () => { if (last) { toast((await copyText(last)) ? 'کپی شد ✅' : 'کپی نشد؛ از «مشاهدهٔ متن» دستی کپی کن'); buzz(); } };
 $('share').onclick = async () => { if (!last) return; try { if (navigator.share) await navigator.share({ text: last }); else toast('اشتراک در این مرورگر پشتیبانی نمی‌شود'); } catch (e) {} };
+
+$('copy-subscription').onclick = async () => {
+  const field = $('subscription-url');
+  try { await navigator.clipboard.writeText(field.value); toast('نشانی اشتراک کپی شد ✅'); }
+  catch (e) {
+    field.focus(); field.select();
+    const ok = document.execCommand('copy');
+    toast(ok ? 'نشانی اشتراک کپی شد ✅' : 'کپی نشد؛ نشانی را دستی انتخاب کن');
+  }
+};
 addEventListener('online', net); addEventListener('offline', net); net();
 addEventListener('error', e => { if (!ctl) return; showErr('مشکلی پیش آمد', String(e.message || e)); });
 addEventListener('unhandledrejection', e => { e.preventDefault && e.preventDefault(); if (ctl) ctl.abort(); showErr('مشکلی پیش آمد', String((e.reason && e.reason.message) || e.reason || '')); });
