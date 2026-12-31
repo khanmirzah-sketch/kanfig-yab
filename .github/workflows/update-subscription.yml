@@ -1,6 +1,11 @@
 name: Refresh v2rayNG subscription
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - ".github/workflows/update-subscription.yml"
   schedule:
     - cron: "0 */6 * * *"
   workflow_dispatch:
